@@ -68,7 +68,7 @@ jobs:
           persist-credentials: false
       - id: key
         run: echo "value=smart-bp-linux-v1-${{ hashFiles('tools/model/**', 'scripts/assets.py', 'scripts/fetch_research_model.py') }}" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: model
         with:
           key: ${{ steps.key.outputs.value }}
@@ -111,7 +111,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/android-build
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           key: ${{ needs.research-model.outputs.cache-key }}
           fail-on-cache-miss: true
